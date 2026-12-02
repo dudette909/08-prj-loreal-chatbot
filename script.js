@@ -28,6 +28,20 @@ chatForm.addEventListener("submit", async (e) => {
   // When using Cloudflare, you'll need to POST a `messages` array in the body,
   // and handle the response using: data.choices[0].message.content
   try {
+    const response = await fetch(workerUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Worker request failed: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const reply = data.choices[0].message.content;
+    messages.push({ role: "assistant", content: reply });
+    chatWindow.textContent = reply;
   } catch (error) {
     console.error("Error", error);
     chatWindow.textContent = "Sorry, something went wrong.";
