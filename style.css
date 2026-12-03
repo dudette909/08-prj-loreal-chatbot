@@ -6,11 +6,19 @@
 }
 
 /* —— body + fonts —— */
+:root {
+  --brand-ink: #111111;
+  --brand-red: #c8102e;
+  --brand-line: #d9d9d9;
+  --brand-surface: #ffffff;
+}
+
 body {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
-  color: #333;
+  color: var(--brand-ink);
   display: flex;
   justify-content: center;
+  background: var(--brand-surface);
 }
 
 .page-wrapper {
@@ -21,13 +29,20 @@ body {
 /* header */
 .site-header {
   text-align: center;
-  padding-top: 50px;
+  padding: 38px 0 24px;
+  border-bottom: 1px solid var(--brand-line);
+}
+
+.brand-logo {
+  display: block;
+  width: min(200px, 70%);
+  height: auto;
+  margin: 0 auto 20px;
 }
 
 .site-title {
   font-size: 22px;
   font-weight: 500;
-  margin-bottom: 10px;
 }
 
 /* chat window */
@@ -37,11 +52,11 @@ body {
 
 .chat-window {
   min-height: 360px;
-  border: 1px solid #000;
+  border: 1px solid var(--brand-line);
   padding: 20px;
   font-size: 18px;
   line-height: 1.5;
-  background: #fafafa;
+  background: var(--brand-surface);
   white-space: pre-line;
 }
 
@@ -52,12 +67,12 @@ body {
 }
 
 .msg.user {
-  color: #000;
+  color: var(--brand-ink);
   font-weight: 500;
 }
 
 .msg.ai {
-  color: #666666;
+  color: #4a4a4a;
 }
 
 /* input row */
@@ -70,18 +85,18 @@ body {
 .chat-form input {
   flex: 1;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--brand-line);
   font-size: 18px;
 }
 
 .chat-form input:focus {
-  outline: 2px solid #000;
+  outline: 2px solid var(--brand-red);
   outline-offset: 2px;
 }
 
 .chat-form button {
   font-size: 18px;
-  background: #000;
+  background: var(--brand-ink);
   color: #fff;
   border: none;
   padding: 12px;
@@ -99,11 +114,11 @@ body {
 }
 
 .chat-form button:hover {
-  background: #666666;
+  background: var(--brand-red);
 }
 
 .chat-form button:focus {
-  outline: 2px solid #000;
+  outline: 2px solid var(--brand-red);
   outline-offset: 2px;
 }
 
@@ -134,10 +149,10 @@ body {
 
 .site-footer a {
   margin: 0 8px;
-  color: #000;
+  color: var(--brand-ink);
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: #666666;
+  color: var(--brand-red);
 }
