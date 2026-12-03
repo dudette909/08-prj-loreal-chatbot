@@ -1,10 +1,11 @@
 /* DOM elements */
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
-const chatWindow = document.getElementById("chatWindow");
+const userQuestion = document.getElementById("userQuestion");
+const assistantResponse = document.getElementById("assistantResponse");
 
 // Set initial message
-chatWindow.textContent = "👋 Hello! How can I help you today?";
+assistantResponse.textContent = "👋 Hello! How can I help you today?";
 
 // Initializing array to keep track of the convo history
 let messages = [
@@ -21,9 +22,11 @@ const workerUrl = "https://loreal-worker.tahimes4000.workers.dev/";
 /* Handle form submit */
 chatForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  chatWindow.textContent = "Thinking...";
+  const question = userInput.value.trim();
+  userQuestion.textContent = question;
+  assistantResponse.textContent = "Thinking...";
 
-  messages.push({ role: "user", content: userInput.value });
+  messages.push({ role: "user", content: question });
 
   // When using Cloudflare, you'll need to POST a `messages` array in the body,
   // and handle the response using: data.choices[0].message.content
@@ -41,10 +44,10 @@ chatForm.addEventListener("submit", async (e) => {
     const data = await response.json();
     const reply = data.choices[0].message.content;
     messages.push({ role: "assistant", content: reply });
-    chatWindow.textContent = reply;
+    assistantResponse.textContent = reply;
   } catch (error) {
     console.error("Error", error);
-    chatWindow.textContent = "Sorry, something went wrong.";
+    assistantResponse.textContent = "Sorry, something went wrong.";
   }
 
   userInput.value = "";

@@ -36,12 +36,11 @@ body {
 }
 
 .chat-window {
-  height: 360px;
+  min-height: 360px;
   border: 1px solid #000;
   padding: 20px;
   font-size: 18px;
   line-height: 1.5;
-  overflow-y: auto;
   background: #fafafa;
   white-space: pre-line;
 }
@@ -54,6 +53,7 @@ body {
 
 .msg.user {
   color: #000;
+  font-weight: 500;
 }
 
 .msg.ai {
